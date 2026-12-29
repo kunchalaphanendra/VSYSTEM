@@ -11,6 +11,7 @@ import {
 import { getLatestElectionBundle } from "@/lib/supabase/queries";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CandidateCard } from "@/components/CandidateCard";
+import { OpeningRibbon } from "@/components/OpeningRibbon";
 
 export const revalidate = 10;
 
@@ -72,6 +73,10 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-12">
+      <OpeningRibbon
+        electionTitle={election.title}
+        welcomeMessage={election.welcome_message}
+      />
       {/* Published Results Banner */}
       {election.results_published && (
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-6 py-4 shadow-sm sm:flex-row sm:items-center">
