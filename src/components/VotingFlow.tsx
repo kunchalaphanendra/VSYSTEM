@@ -197,19 +197,19 @@ export function VotingFlow({
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Stepper Header */}
       {step !== "success" && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
                 {election.title}
               </p>
-              <h1 className="text-xl font-bold text-slate-900">
+              <h1 className="text-lg font-bold text-slate-900 sm:text-xl">
                 {step === "verify" && "Step 1: Verify Your Roll Number"}
                 {step === "ballot" && "Step 2: Cast Your Ballot"}
                 {step === "confirm" && "Step 3: Confirm Your Selections"}
               </h1>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold sm:text-xs">
               <span
                 className={`rounded-full px-2.5 py-1 ${
                   step === "verify"
@@ -258,7 +258,7 @@ export function VotingFlow({
       {step === "verify" && (
         <form
           onSubmit={handleVerifyRollNumber}
-          className="rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm"
+          className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8"
         >
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
@@ -413,14 +413,14 @@ export function VotingFlow({
             );
           })}
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => {
                 setStep("verify");
                 setError(null);
               }}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -430,7 +430,7 @@ export function VotingFlow({
               type="button"
               disabled={!allPositionsSelected}
               onClick={handleProceedToConfirm}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               Review & Confirm
               <ArrowRight className="h-4 w-4" />
@@ -441,7 +441,7 @@ export function VotingFlow({
 
       {/* Step 3: Confirmation Screen */}
       {step === "confirm" && (
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
               <ShieldCheck className="h-6 w-6" />
@@ -462,7 +462,7 @@ export function VotingFlow({
               return (
                 <div
                   key={pos.id}
-                  className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/80 px-5 py-3.5"
+                  className="flex flex-col gap-1 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
                 >
                   <span className="text-sm font-medium text-slate-600">
                     {pos.title}

@@ -97,7 +97,7 @@ export default async function HomePage() {
       )}
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm sm:p-12">
+      <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-12">
         <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-indigo-50/80 blur-3xl" />
         <div className="relative max-w-3xl">
           <div className="flex flex-wrap items-center gap-3">
@@ -122,17 +122,17 @@ export default async function HomePage() {
             </p>
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href="/vote"
-              className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-7 py-3.5 text-base font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-700"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-7 py-3.5 text-base font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:-translate-y-0.5 hover:bg-indigo-700 sm:w-auto"
             >
               <Vote className="h-5 w-5" />
               Cast Your Vote
             </Link>
             <Link
               href="/candidates"
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:w-auto"
             >
               View All Candidates
               <ArrowRight className="h-4 w-4" />
@@ -142,8 +142,8 @@ export default async function HomePage() {
       </section>
 
       {/* Voting Instructions + Available Positions */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+      <section className="grid gap-5 lg:grid-cols-2 lg:gap-6">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-7">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
               <ClipboardList className="h-5 w-5" />

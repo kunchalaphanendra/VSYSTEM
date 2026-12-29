@@ -37,10 +37,10 @@ export function Navbar() {
   const adminLabel = isAdminSignedIn ? "Admin Dashboard" : "Admin Login";
 
   return (
-    <header className="sticky top-4 z-50 mx-auto w-full max-w-6xl px-4">
+    <header className="sticky top-3 z-50 mx-auto w-full max-w-6xl px-3 sm:top-4 sm:px-4">
       <nav
         aria-label="Primary Navigation"
-        className="rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-md transition-all"
+        className="rounded-2xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-md transition-all sm:px-4"
       >
         <div className="flex items-center justify-between gap-4">
           {/* College / Election Logo */}
@@ -109,7 +109,7 @@ export function Navbar() {
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div className="mt-3 border-t border-slate-100 pt-3 md:hidden">
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -121,7 +121,7 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    className={`rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
                         ? "bg-indigo-50 text-indigo-700"
                         : "text-slate-700 hover:bg-slate-100"
@@ -134,7 +134,7 @@ export function Navbar() {
               <Link
                 href={adminHref}
                 onClick={() => setMobileOpen(false)}
-                className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+                className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-800"
               >
                 <ShieldCheck className="h-4 w-4 text-indigo-300" />
                 {adminLabel}
