@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   CheckCircle2,
   ClipboardList,
   Info,
@@ -12,11 +11,12 @@ import { getLatestElectionBundle } from "@/lib/supabase/queries";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CandidateCard } from "@/components/CandidateCard";
 import { OpeningRibbon } from "@/components/OpeningRibbon";
+import { PublishedResultsSection } from "@/components/PublishedResultsSection";
 
 export const revalidate = 10;
 
 export default async function HomePage() {
-  const { election, positions, candidates, schemaReady } =
+  const { election, positions, candidates, results, schemaReady } =
     await getLatestElectionBundle();
 
   if (!schemaReady) {
@@ -77,28 +77,9 @@ export default async function HomePage() {
         electionTitle={election.title}
         welcomeMessage={election.welcome_message}
       />
-      {/* Published Results Banner */}
-      {election.results_published && (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/90 px-6 py-4 shadow-sm sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <Award className="h-6 w-6 shrink-0 text-emerald-600" />
-            <div>
-              <p className="text-sm font-semibold text-emerald-950">
-                Official Election Results Published
-              </p>
-              <p className="text-xs text-emerald-800">
-                Final vote counts and turnout statistics are now available.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/election-info#results"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
-          >
-            View Results
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+      {/* Published Results Bar Chart */}
+      {election.results_published && results && (
+        <PublishedResultsSection positions={positions} results={results} />
       )}
 
       {/* Hero Section */}
